@@ -8,6 +8,7 @@ Tools are organized by category:
 - objects: Object creation and manipulation tools
 - partdesign: PartDesign workbench tools
 - spreadsheet: Spreadsheet workbench tools for parametric design
+- varset: VarSet (variable set) tools for parametric design (FreeCAD 1.0+)
 - draft: Draft workbench tools (ShapeString for 3D text)
 - export: Export functionality tools
 - macros: Macro management tools
@@ -27,6 +28,7 @@ from freecad_mcp.tools.objects import register_object_tools
 from freecad_mcp.tools.partdesign import register_partdesign_tools
 from freecad_mcp.tools.spreadsheet import register_spreadsheet_tools
 from freecad_mcp.tools.validation import register_validation_tools
+from freecad_mcp.tools.varset import register_varset_tools
 from freecad_mcp.tools.view import register_view_tools
 
 __all__ = [
@@ -40,6 +42,7 @@ __all__ = [
     "register_partdesign_tools",
     "register_spreadsheet_tools",
     "register_validation_tools",
+    "register_varset_tools",
     "register_view_tools",
 ]
 
@@ -56,6 +59,7 @@ def register_all_tools(mcp: Any, get_bridge_func: Callable[[], Awaitable[Any]]) 
     register_object_tools(mcp, get_bridge_func)
     register_partdesign_tools(mcp, get_bridge_func)
     register_spreadsheet_tools(mcp, get_bridge_func)
+    register_varset_tools(mcp, get_bridge_func)
     register_draft_tools(mcp, get_bridge_func)
     register_export_tools(mcp, get_bridge_func)
     register_macro_tools(mcp, get_bridge_func)

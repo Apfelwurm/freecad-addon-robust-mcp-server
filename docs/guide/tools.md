@@ -22,6 +22,7 @@ For detailed documentation including parameters and examples, see [MCP Tools Ref
 | [Sketcher Geometry](#sketcher-geometry-tools)   | 18    | Sketch shapes and operations         |
 | [Sketcher Constraints](#sketcher-constraints)   | 17    | Sketch constraints and dimensions    |
 | [Spreadsheet](#spreadsheet-tools)               | 10    | Parametric design with spreadsheets  |
+| [VarSet](#varset-tools)                         | 6     | Named variables for parametric design (FreeCAD 1.0+) |
 | [Draft ShapeString](#draft-tools)               | 6     | 3D text geometry for emboss/engrave  |
 | [Validation](#validation-tools)                 | 4     | Object/document health checking      |
 | [View & Display](#view-tools)                   | 11    | View control, screenshots (GUI only) |
@@ -311,6 +312,31 @@ that can drive model dimensions through expressions.
     3. Define aliases with `spreadsheet_set_alias` (e.g., "Length", "Width")
     4. Bind to object properties with `spreadsheet_bind_property`
     5. Now changing the spreadsheet cell updates the model automatically!
+
+---
+
+## VarSet Tools
+
+VarSet (variable set) provides a lightweight way to store named variables
+for parametric design. Requires **FreeCAD 1.0 or later**. Variables are
+referenced in expressions as `VarSetName.VariableName`.
+
+| Tool                      | Description                                       |
+| ------------------------- | ------------------------------------------------- |
+| `varset_create`           | Create a new VarSet object                        |
+| `varset_add_variable`     | Add a named variable to a VarSet                  |
+| `varset_get_variable`     | Get the value of a variable in a VarSet           |
+| `varset_set_variable`     | Update the value of an existing variable          |
+| `varset_list_variables`   | List all variables with values and types          |
+| `varset_delete_variable`  | Remove a variable from a VarSet                   |
+
+Supported variable types: `Float`, `Integer`, `Bool`, `String`, `Length`, `Angle`.
+
+!!! tip "VarSet Parametric Workflow"
+    1. Create a VarSet: `varset_create(name="Parameters")`
+    2. Add variables: `varset_add_variable("Parameters", "Length", "Float", 100.0)`
+    3. Reference in expressions via `Parameters.Length`
+    4. Update all dependent parts at once with `varset_set_variable`
 
 ---
 

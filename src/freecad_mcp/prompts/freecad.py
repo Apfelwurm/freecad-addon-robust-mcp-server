@@ -83,6 +83,15 @@ You are connected to the FreeCAD Robust MCP Server. Follow these guidelines for 
 4. VALIDATE after each feature: validate_object(object_name="...")
 ```
 
+### For Parametric Design with VarSet (FreeCAD 1.0+)
+```
+1. Create VarSet: varset_create(name="Parameters")
+2. Add variables: varset_add_variable("Parameters", "Length", "Float", 100.0)
+3. Reference in expressions: use "Parameters.Length" as expression values
+4. Update all at once: varset_set_variable("Parameters", "Length", 150.0)
+```
+VarSet variables are referenced in expressions as `VarSetName.VariableName`.
+
 ### For Error Prevention
 - **All operations support undo** - simply call `undo()` if something goes wrong
 - **Use safe_execute()** for risky operations - auto-undoes on failure
@@ -99,6 +108,9 @@ No special handling needed on your part.
 | Task | Tool(s) |
 |------|---------|
 | Create parametric part | `create_partdesign_body` → `create_sketch` → `pad_sketch` |
+| Create VarSet parameters | `varset_create` → `varset_add_variable` |
+| Update VarSet variable | `varset_set_variable` |
+| List VarSet variables | `varset_list_variables` |
 | Simple primitive | `create_box`, `create_cylinder`, `create_sphere` |
 | Combine shapes | `boolean_operation(operation="fuse/cut/common")` or `fuse_all` |
 | Add sketch constraints | `constrain_horizontal`, `constrain_distance`, etc. |
