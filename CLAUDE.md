@@ -2004,6 +2004,17 @@ The MCP server provides a `freecad://capabilities` resource that returns a compl
 | `spreadsheet_import_csv`     | Import data from CSV file into spreadsheet.              |
 | `spreadsheet_export_csv`     | Export spreadsheet data to CSV file.                     |
 
+### VarSet Tools (Parametric Design – FreeCAD 1.0+)
+
+| Tool                      | Description                                                         |
+| ------------------------- | ------------------------------------------------------------------- |
+| `varset_create`           | Create a new VarSet (Std::VarSet) object.                           |
+| `varset_add_variable`     | Add a named variable (property) to a VarSet.                        |
+| `varset_get_variable`     | Get the value and type of a variable in a VarSet.                   |
+| `varset_set_variable`     | Update the value of an existing variable.                           |
+| `varset_list_variables`   | List all variables in a VarSet with values and types.               |
+| `varset_delete_variable`  | Remove a variable from a VarSet.                                    |
+
 ### Draft Tools (3D Text/ShapeString)
 
 | Tool                          | Description                                           |

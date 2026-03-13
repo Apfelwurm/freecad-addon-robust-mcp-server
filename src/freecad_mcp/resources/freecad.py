@@ -1144,6 +1144,48 @@ Check with: sketch.solve() returns DoF count (0 = fully constrained)""",
                         },
                     ],
                 },
+                "varset": {
+                    "description": "VarSet (variable set) for parametric design - requires FreeCAD 1.0+",
+                    "note": "All mutating operations are wrapped in transactions for undo support. "
+                    "Variables are referenced in expressions as VarSetName.VariableName",
+                    "tools": [
+                        {
+                            "name": "varset_create",
+                            "description": "Create a new VarSet (Std::VarSet) object",
+                            "key_params": ["name", "doc_name"],
+                        },
+                        {
+                            "name": "varset_add_variable",
+                            "description": "Add a named variable (property) to a VarSet",
+                            "key_params": [
+                                "varset_name",
+                                "var_name",
+                                "var_type",
+                                "value",
+                            ],
+                        },
+                        {
+                            "name": "varset_get_variable",
+                            "description": "Get the value of a variable in a VarSet",
+                            "key_params": ["varset_name", "var_name"],
+                        },
+                        {
+                            "name": "varset_set_variable",
+                            "description": "Set the value of an existing variable in a VarSet",
+                            "key_params": ["varset_name", "var_name", "value"],
+                        },
+                        {
+                            "name": "varset_list_variables",
+                            "description": "List all variables in a VarSet with values and types",
+                            "key_params": ["varset_name"],
+                        },
+                        {
+                            "name": "varset_delete_variable",
+                            "description": "Delete a variable from a VarSet",
+                            "key_params": ["varset_name", "var_name"],
+                        },
+                    ],
+                },
                 "draft": {
                     "description": "Draft workbench - ShapeString for 3D text",
                     "note": "All mutating operations are wrapped in transactions for undo support",
